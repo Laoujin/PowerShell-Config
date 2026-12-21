@@ -30,7 +30,7 @@ function Start-VSCode {
 		return
 	}
 
-	$folder = Resolve-Path $args
+	$folder = (Resolve-Path $args).ProviderPath
 	& "$idePath" "$folder"
 }
 Set-Alias cde Start-VSCode
