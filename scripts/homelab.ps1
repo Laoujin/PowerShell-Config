@@ -38,3 +38,10 @@ Register-ArgumentCompleter -CommandName Edit-HomeSecrets -ParameterName Folder -
 }
 
 Set-Alias homesecrets Edit-HomeSecrets
+
+function Invoke-HomeDeploy {
+    # -t: deploy.sh's Coolify [y/N] prompt auto-skips without a terminal.
+    ssh -t -lroot lab-01.lan.sangu.be 'cd ~/Home && bash homelab/deploy.sh'
+}
+
+Set-Alias homedeploy Invoke-HomeDeploy
